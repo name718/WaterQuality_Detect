@@ -36,6 +36,7 @@ add_compile_definitions(
 # Header include paths
 include_directories(
     Core/Inc
+    Hardware/I2C
     Drivers/CMSIS/Device/ST/STM32F1xx/Include
     Drivers/CMSIS/Include
 )
@@ -47,6 +48,7 @@ set(SOURCES
     Core/Src/system_stm32f1xx.c
     Core/Src/syscalls.c
     Core/Src/sysmem.c
+    Hardware/I2C/i2c_sw.c
     Core/Startup/startup_stm32f103c8tx.s
 )
 

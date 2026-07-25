@@ -1,27 +1,32 @@
 [
   {
     "directory": "/Users/mjt/Desktop/workplace/stm32/WaterQuality_Detect",
-    "command": "/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/arm-none-eabi-gcc -c -mcpu=cortex-m3 -mthumb -DSTM32F103xB -ICore/Inc -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include Core/Src/main.c -o build/main.o",
+    "command": "/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/arm-none-eabi-gcc -c -mcpu=cortex-m3 -mthumb -DSTM32F103xB -ICore/Inc -IHardware/I2C -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include Core/Src/main.c -o build/main.o",
     "file": "Core/Src/main.c"
   },
   {
     "directory": "/Users/mjt/Desktop/workplace/stm32/WaterQuality_Detect",
-    "command": "/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/arm-none-eabi-gcc -c -mcpu=cortex-m3 -mthumb -DSTM32F103xB -ICore/Inc -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include Core/Src/stm32f1xx_it.c -o build/stm32f1xx_it.o",
+    "command": "/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/arm-none-eabi-gcc -c -mcpu=cortex-m3 -mthumb -DSTM32F103xB -ICore/Inc -IHardware/I2C -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include Hardware/I2C/i2c_sw.c -o build/i2c_sw.o",
+    "file": "Hardware/I2C/i2c_sw.c"
+  },
+  {
+    "directory": "/Users/mjt/Desktop/workplace/stm32/WaterQuality_Detect",
+    "command": "/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/arm-none-eabi-gcc -c -mcpu=cortex-m3 -mthumb -DSTM32F103xB -ICore/Inc -IHardware/I2C -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include Core/Src/stm32f1xx_it.c -o build/stm32f1xx_it.o",
     "file": "Core/Src/stm32f1xx_it.c"
   },
   {
     "directory": "/Users/mjt/Desktop/workplace/stm32/WaterQuality_Detect",
-    "command": "/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/arm-none-eabi-gcc -c -mcpu=cortex-m3 -mthumb -DSTM32F103xB -ICore/Inc -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include Core/Src/system_stm32f1xx.c -o build/system_stm32f1xx.o",
+    "command": "/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/arm-none-eabi-gcc -c -mcpu=cortex-m3 -mthumb -DSTM32F103xB -ICore/Inc -IHardware/I2C -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include Core/Src/system_stm32f1xx.c -o build/system_stm32f1xx.o",
     "file": "Core/Src/system_stm32f1xx.c"
   },
   {
     "directory": "/Users/mjt/Desktop/workplace/stm32/WaterQuality_Detect",
-    "command": "/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/arm-none-eabi-gcc -c -mcpu=cortex-m3 -mthumb -DSTM32F103xB -ICore/Inc -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include Core/Src/syscalls.c -o build/syscalls.o",
+    "command": "/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/arm-none-eabi-gcc -c -mcpu=cortex-m3 -mthumb -DSTM32F103xB -ICore/Inc -IHardware/I2C -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include Core/Src/syscalls.c -o build/syscalls.o",
     "file": "Core/Src/syscalls.c"
   },
   {
     "directory": "/Users/mjt/Desktop/workplace/stm32/WaterQuality_Detect",
-    "command": "/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/arm-none-eabi-gcc -c -mcpu=cortex-m3 -mthumb -DSTM32F103xB -ICore/Inc -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include Core/Src/sysmem.c -o build/sysmem.o",
+    "command": "/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/bin/arm-none-eabi-gcc -c -mcpu=cortex-m3 -mthumb -DSTM32F103xB -ICore/Inc -IHardware/I2C -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include Core/Src/sysmem.c -o build/sysmem.o",
     "file": "Core/Src/sysmem.c"
   }
 ]
