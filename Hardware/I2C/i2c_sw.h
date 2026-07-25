@@ -24,8 +24,9 @@ extern "C" {
 #define I2C_SDA_PIN             GPIO_BSRR_BS7                      // PB7 置位掩码
 
 /* 寄存器配置掩码与偏移量宏定义 (替代魔数) ------------------------------------*/
-#define GPIO_CR_MASK_4BIT       (0x0FUL)                           // 4位清零掩码 (0b1111)，用于清空单个引脚配置
+#define GPIO_CR_MASK_4BIT       (0x0FUL)                           // 4位清零掩码 (0b1111)
 #define GPIO_CR_OUT_OD_50MHZ    (0x05UL)                           // 4位配置值：MODE=11(50MHz输出), CNF=01(通用开漏)
+#define GPIO_CR_OUT_PP_50MHZ    (0x03UL)                           // 4位配置值：MODE=11(50MHz输出), CNF=00(通用推挽，强上拉)
 
 #define I2C_SCL_PIN_OFFSET      (6 * 4)                            // PB6 在 CRL 寄存器中的起始位偏移量 (bit 24)
 #define I2C_SDA_PIN_OFFSET      (7 * 4)                            // PB7 在 CRL 寄存器中的起始位偏移量 (bit 28)

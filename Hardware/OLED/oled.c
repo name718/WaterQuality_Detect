@@ -8,13 +8,15 @@
 #include "oled.h"
 #include "oled_font.h"
 
+static uint8_t s_oled_addr = OLED_I2C_ADDR;
+
 /**
   * @brief  向 OLED 写入 1 个命令字节
   * @param  command 待发送指令
   */
 void OLED_WriteCommand(uint8_t command)
 {
-    I2C_SW_WriteReg(OLED_I2C_ADDR, OLED_CONTROL_CMD, command);
+    I2C_SW_WriteReg(s_oled_addr, OLED_CONTROL_CMD, command);
 }
 
 /**
@@ -23,7 +25,7 @@ void OLED_WriteCommand(uint8_t command)
   */
 void OLED_WriteData(uint8_t data)
 {
-    I2C_SW_WriteReg(OLED_I2C_ADDR, OLED_CONTROL_DATA, data);
+    I2C_SW_WriteReg(s_oled_addr, OLED_CONTROL_DATA, data);
 }
 
 /**
@@ -59,8 +61,21 @@ void OLED_Clear(void)
   */
 void OLED_Init(void)
 {
-    uint32_t i;
-    for (i = 0; i < 1000; i++) { __NOP(); } // 上电稍加延时待供电稳定
+    Delay_us(50000); // 上电延时 50ms，待屏幕内部电源泵与供电彻底稳定
+
+    // 根据背板丝印优先匹配 0x7A (对应写 0x7A / 读 0x7B)
+    if (I2C_SW_WriteReg(OLED_I2C_ADDR_7A, OLED_CONTROL_CMD, 0xAE) == 0)
+    {
+        s_oled_addr = OLED_I2C_ADDR_7A;
+    }
+    else if (I2C_SW_WriteReg(OLED_I2C_ADDR_78, OLED_CONTROL_CMD, 0xAE) == 0)
+    {
+        s_oled_addr = OLED_I2C_ADDR_78;
+    }
+    else
+    {
+        s_oled_addr = OLED_I2C_ADDR_7A; // 默认 0x7A
+    }
 
     OLED_WriteCommand(0xAE); // 关显示 (Display OFF)
 

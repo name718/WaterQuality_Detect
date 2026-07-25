@@ -66,8 +66,13 @@ int main(void)
 {
     RCC_HSE_72M_Init();   // 初始化系统 72MHz 主频
 
+    // 配置 PC13 板载指示灯 (用于运行状态心跳指示)
+    RCC->APB2ENR |= RCC_APB2ENR_IOPCEN;
+    GPIOC->CRH &= ~(0x0FUL << 20); // 清零 PC13 配置位
+    GPIOC->CRH |=  (0x03UL << 20); // 配置 PC13 为通用推挽输出 50MHz
+
     I2C_SW_Init();        // 初始化软件 I2C (PB6: SCL, PB7: SDA)
-    OLED_Init();          // 初始化 OLED 屏幕并清屏
+    OLED_Init();          // 初始化 OLED 屏幕 (自动探测 0x78/0x7A 地址并清屏)
 
     // OLED 屏幕测试界面显示
     OLED_ShowString(1, 1, "Water Quality");
@@ -77,7 +82,9 @@ int main(void)
 
     while (1)
     {
-        // 主循环
+        // PC13 闪烁心跳：证明 CPU 与主循环正常运转无卡死
+        GPIOC->ODR ^= GPIO_ODR_ODR13;
+        Delay_us(500000); // 500ms 翻转一次
     }
 }
 

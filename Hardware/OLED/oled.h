@@ -18,7 +18,10 @@ extern "C" {
 #include "i2c_sw.h"
 
 /* OLED I2C 传输控制常量 -----------------------------------------------------*/
-#define OLED_I2C_ADDR           OLED_I2C_ADDR_8BIT  // 8位 I2C 地址 0x78
+#define OLED_I2C_ADDR_78        0x78                // 8位写地址 (SA0 接 GND 时: 写 0x78, 读 0x79)
+#define OLED_I2C_ADDR_7A        0x7A                // 8位写地址 (SA0 接 VCC 时: 写 0x7A, 读 0x7B，对应你模块背板丝印)
+
+#define OLED_I2C_ADDR           OLED_I2C_ADDR_7A    // 默认选用丝印标注的 0x7A
 #define OLED_CONTROL_CMD        0x00                // 控制字节：指示后续字节为命令
 #define OLED_CONTROL_DATA       0x40                // 控制字节：指示后续字节为显存点阵数据
 
