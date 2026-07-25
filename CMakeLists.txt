@@ -37,6 +37,7 @@ add_compile_definitions(
 include_directories(
     Core/Inc
     Hardware/I2C
+    Hardware/OLED
     Drivers/CMSIS/Device/ST/STM32F1xx/Include
     Drivers/CMSIS/Include
 )
@@ -49,6 +50,8 @@ set(SOURCES
     Core/Src/syscalls.c
     Core/Src/sysmem.c
     Hardware/I2C/i2c_sw.c
+    Hardware/OLED/oled_font.c
+    Hardware/OLED/oled.c
     Core/Startup/startup_stm32f103c8tx.s
 )
 

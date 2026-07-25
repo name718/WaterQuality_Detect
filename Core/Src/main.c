@@ -21,6 +21,7 @@
 
 /* USER CODE BEGIN Includes */
 #include "i2c_sw.h"
+#include "oled.h"
 /* USER CODE END Includes */
 
 /* USER CODE BEGIN PFP */
@@ -63,13 +64,20 @@ void RCC_HSE_72M_Init(void)
 
 int main(void)
 {
-    RCC_HSE_72M_Init();   // 初始化系统72MHz主频
+    RCC_HSE_72M_Init();   // 初始化系统 72MHz 主频
 
     I2C_SW_Init();        // 初始化软件 I2C (PB6: SCL, PB7: SDA)
+    OLED_Init();          // 初始化 OLED 屏幕并清屏
+
+    // OLED 屏幕测试界面显示
+    OLED_ShowString(1, 1, "Water Quality");
+    OLED_ShowString(2, 1, "Detect System");
+    OLED_ShowString(3, 1, "pH : 7.20");
+    OLED_ShowString(4, 1, "TDS: 150 ppm");
 
     while (1)
     {
-        // 主循环：pH采集、OLED刷新、串口输出
+        // 主循环
     }
 }
 

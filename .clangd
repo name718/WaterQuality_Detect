@@ -6,6 +6,7 @@ CompileFlags:
     - "-DSTM32F103xB"
     - "-ICore/Inc"
     - "-IHardware/I2C"
+    - "-IHardware/OLED"
     - "-IDrivers/CMSIS/Device/ST/STM32F1xx/Include"
     - "-IDrivers/CMSIS/Include"
     - "-I/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/arm-none-eabi/include"
