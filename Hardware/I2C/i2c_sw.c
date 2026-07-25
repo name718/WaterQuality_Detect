@@ -33,12 +33,14 @@ void I2C_SW_Init(void)
     // 1. 开启 GPIOB 外设时钟
     I2C_RCC_CLK_ENABLE();
 
-    // 2. 配置 PB6 (SCL) 和 PB7 (SDA) 寄存器
-    // CRL 寄存器控制 Pin 0 ~ Pin 7:
-    // PB6 -> CRL[27:24], MODE6=11 (50MHz输出), CNF6=01 (通用开漏输出) -> 0x05
-    // PB7 -> CRL[31:28], MODE7=11 (50MHz输出), CNF7=01 (通用开漏输出) -> 0x05
-    GPIOB->CRL &= ~((0x0FUL << 24) | (0x0FUL << 28));
-    GPIOB->CRL |=  ((0x05UL << 24) | (0x05UL << 28));
+    // 2. 配置 PB6 (SCL) 和 PB7 (SDA) 引脚模式
+    // 第一步：清零 PB6 和 PB7 的 4 位配置区间 (对应 bit[27:24] 和 bit[31:28])
+    GPIOB->CRL &= ~((GPIO_CR_MASK_4BIT << I2C_SCL_PIN_OFFSET) | 
+                    (GPIO_CR_MASK_4BIT << I2C_SDA_PIN_OFFSET));
+
+    // 第二步：写入配置值 (0x05: MODE=11 [50MHz输出], CNF=01 [通用开漏输出])
+    GPIOB->CRL |=  ((GPIO_CR_OUT_OD_50MHZ << I2C_SCL_PIN_OFFSET) | 
+                    (GPIO_CR_OUT_OD_50MHZ << I2C_SDA_PIN_OFFSET));
 
     // 3. 初始状态总线空闲：SCL 和 SDA 均拉高
     I2C_SCL_HIGH();

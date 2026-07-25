@@ -16,25 +16,34 @@ extern "C" {
 /* Includes ------------------------------------------------------------------*/
 #include "stm32f1xx.h"
 
-/* 引脚与物理定义 ------------------------------------------------------------*/
-#define I2C_GPIO_PORT         GPIOB
-#define I2C_RCC_CLK_ENABLE()  (RCC->APB2ENR |= RCC_APB2ENR_IOPBEN)
+/* 硬件引脚与总线定义 --------------------------------------------------------*/
+#define I2C_GPIO_PORT           GPIOB                              // 使用 GPIOB 组
+#define I2C_RCC_CLK_ENABLE()    (RCC->APB2ENR |= RCC_APB2ENR_IOPBEN) // 使能 GPIOB 外设时钟
 
-#define I2C_SCL_PIN           GPIO_BSRR_BS6
-#define I2C_SDA_PIN           GPIO_BSRR_BS7
+#define I2C_SCL_PIN             GPIO_BSRR_BS6                      // PB6 置位掩码
+#define I2C_SDA_PIN             GPIO_BSRR_BS7                      // PB7 置位掩码
+
+/* 寄存器配置掩码与偏移量宏定义 (替代魔数) ------------------------------------*/
+#define GPIO_CR_MASK_4BIT       (0x0FUL)                           // 4位清零掩码 (0b1111)，用于清空单个引脚配置
+#define GPIO_CR_OUT_OD_50MHZ    (0x05UL)                           // 4位配置值：MODE=11(50MHz输出), CNF=01(通用开漏)
+
+#define I2C_SCL_PIN_OFFSET      (6 * 4)                            // PB6 在 CRL 寄存器中的起始位偏移量 (bit 24)
+#define I2C_SDA_PIN_OFFSET      (7 * 4)                            // PB7 在 CRL 寄存器中的起始位偏移量 (bit 28)
 
 /* 寄存器级高速引脚电平控制宏 (使用 BSRR / BRR 保证写操作原子性) -------------*/
-#define I2C_SCL_HIGH()        (I2C_GPIO_PORT->BSRR = GPIO_BSRR_BS6)   // SCL 置高电平 (3.3V)
-#define I2C_SCL_LOW()         (I2C_GPIO_PORT->BRR  = GPIO_BRR_BR6)    // SCL 置低电平 (0V)
+#define I2C_SCL_HIGH()          (I2C_GPIO_PORT->BSRR = GPIO_BSRR_BS6)   // SCL 置高电平 (3.3V)
+#define I2C_SCL_LOW()           (I2C_GPIO_PORT->BRR  = GPIO_BRR_BR6)    // SCL 置低电平 (0V)
 
-#define I2C_SDA_HIGH()        (I2C_GPIO_PORT->BSRR = GPIO_BSRR_BS7)   // SDA 释放/置高电平
-#define I2C_SDA_LOW()         (I2C_GPIO_PORT->BRR  = GPIO_BRR_BR7)    // SDA 拉低电平
+#define I2C_SDA_HIGH()          (I2C_GPIO_PORT->BSRR = GPIO_BSRR_BS7)   // SDA 释放/置高电平 (3.3V)
+#define I2C_SDA_LOW()           (I2C_GPIO_PORT->BRR  = GPIO_BRR_BR7)    // SDA 拉低电平 (0V)
 
-#define I2C_SDA_READ()        ((I2C_GPIO_PORT->IDR & GPIO_IDR_IDR7) != 0) // 读取 SDA 当前电平 (1:高, 0:低)
+#define I2C_SDA_READ()          ((I2C_GPIO_PORT->IDR & GPIO_IDR_IDR7) != 0) // 读取 SDA 输入电平 (1:高, 0:低)
 
-/* 应答标志常量 --------------------------------------------------------------*/
-#define I2C_ACK               0   // 成功应答 (低电平)
-#define I2C_NACK              1   // 非应答 (高电平)
+/* 应答标志与设备地址常量 ----------------------------------------------------*/
+#define I2C_ACK                 0                                  // 成功应答 (低电平 0)
+#define I2C_NACK                1                                  // 非应答 (高电平 1)
+
+#define OLED_I2C_ADDR_8BIT      0x78                               // 0.96寸 OLED (SSD1306) 默认 8位写地址
 
 /* 函数声明 ------------------------------------------------------------------*/
 
