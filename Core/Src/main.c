@@ -20,7 +20,7 @@
 #include "main.h"
 
 /* USER CODE BEGIN Includes */
-#include "stm32f10x.h"   // 寄存器操作核心头文件
+
 /* USER CODE END Includes */
 
 /* USER CODE BEGIN PFP */
@@ -29,26 +29,35 @@ void RCC_HSE_72M_Init(void);   // 寄存器时钟初始化函数声明
 
 /* USER CODE BEGIN 0 */
 /**
- * @brief 寄存器方式配置HSE 8MHz → SYSCLK=72MHz
+ * @brief 寄存器方式配置 HSE 8MHz → SYSCLK = 72MHz, AHB = 72MHz, APB1 = 36MHz, APB2 = 72MHz
  */
 void RCC_HSE_72M_Init(void)
 {
+    // 1. 开启 HSE 并等待稳定
     RCC->CR |= RCC_CR_HSEON;
-    while(!(RCC->CR & RCC_CR_HSERDY));        // 等待外部晶振稳定
+    while (!(RCC->CR & RCC_CR_HSERDY));
 
-    RCC->CFGR &= ~RCC_CFGR_PLLSRC;
-    RCC->CFGR |= RCC_CFGR_PLLSRC;             // PLL时钟源选择HSE
-    RCC->CFGR &= ~RCC_CFGR_PLLMULL;
-    RCC->CFGR |= RCC_CFGR_PLLMULL9;           // 8M ×9 =72M
+    // 2. 设置 Flash 等待周期为 2 (72MHz必需) 并开启预取缓冲区
+    FLASH->ACR |= FLASH_ACR_PRFTBE;
+    FLASH->ACR &= ~FLASH_ACR_LATENCY;
+    FLASH->ACR |= FLASH_ACR_LATENCY_2;
 
+    // 3. 设置 AHB (HCLK) = SYSCLK, APB2 (PCLK2) = HCLK, APB1 (PCLK1) = HCLK / 2 (36MHz max)
+    RCC->CFGR &= ~(RCC_CFGR_HPRE | RCC_CFGR_PPRE2 | RCC_CFGR_PPRE1);
+    RCC->CFGR |= RCC_CFGR_PPRE1_DIV2;
+
+    // 4. 配置 PLL: HSE 作为输入, 倍频 9 (8M × 9 = 72M)
+    RCC->CFGR &= ~(RCC_CFGR_PLLSRC | RCC_CFGR_PLLXTPRE | RCC_CFGR_PLLMULL);
+    RCC->CFGR |= (RCC_CFGR_PLLSRC | RCC_CFGR_PLLMULL9);
+
+    // 5. 开启 PLL 并等待锁定
     RCC->CR |= RCC_CR_PLLON;
-    while(!(RCC->CR & RCC_CR_PLLRDY));        // 等待PLL锁定
+    while (!(RCC->CR & RCC_CR_PLLRDY));
 
+    // 6. 切换系统时钟源到 PLL 并等待切换完成
     RCC->CFGR &= ~RCC_CFGR_SW;
-    RCC->CFGR |= RCC_CFGR_SW_1;               // 系统时钟切换到PLL
-    while((RCC->CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_1);
-
-    RCC->CFGR |= RCC_CFGR_PPRE1_2;            // APB1二分频，最高36MHz
+    RCC->CFGR |= RCC_CFGR_SW_PLL;
+    while ((RCC->CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_PLL);
 }
 /* USER CODE END 0 */
 
