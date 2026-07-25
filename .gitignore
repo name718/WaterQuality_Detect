@@ -1,0 +1,33 @@
+# Build outputs
+build/
+Debug/
+Release/
+*.elf
+*.hex
+*.bin
+*.map
+*.o
+*.d
+*.su
+*.o.d
+
+# Language Server & IDE caches
+.cache/
+.clangd/index/
+.idea/
+*.workspace
+*.user
+
+# Operating System files
+.DS_Store
+.DS_Store?
+._*
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary and log files
+*.log
+*.tmp
+*.swp
+*~
