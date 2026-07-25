@@ -20,7 +20,7 @@
 #include "main.h"
 
 /* USER CODE BEGIN Includes */
-
+#include "i2c_sw.h"
 /* USER CODE END Includes */
 
 /* USER CODE BEGIN PFP */
@@ -63,11 +63,9 @@ void RCC_HSE_72M_Init(void)
 
 int main(void)
 {
-    RCC_HSE_72M_Init();   // 初始化系统72MHz时钟
+    RCC_HSE_72M_Init();   // 初始化系统72MHz主频
 
-    // ====================
-    // 后续在这里添加：GPIO / ADC / 软件I2C / USART 寄存器初始化
-    // ====================
+    I2C_SW_Init();        // 初始化软件 I2C (PB6: SCL, PB7: SDA)
 
     while (1)
     {
