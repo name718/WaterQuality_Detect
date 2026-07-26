@@ -35,23 +35,29 @@ add_compile_definitions(
 
 # Header include paths
 include_directories(
+    Application
     Core/Inc
+    Hardware/ADC
     Hardware/I2C
     Hardware/OLED
+    Hardware/PH
     Drivers/CMSIS/Device/ST/STM32F1xx/Include
     Drivers/CMSIS/Include
 )
 
 # Source files
 set(SOURCES
+    Application/water_quality_app.c
     Core/Src/main.c
     Core/Src/stm32f1xx_it.c
     Core/Src/system_stm32f1xx.c
     Core/Src/syscalls.c
     Core/Src/sysmem.c
+    Hardware/ADC/adc.c
     Hardware/I2C/i2c_sw.c
     Hardware/OLED/oled_font.c
     Hardware/OLED/oled.c
+    Hardware/PH/ph_sensor.c
     Core/Startup/startup_stm32f103c8tx.s
 )
 

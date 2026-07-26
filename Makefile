@@ -14,8 +14,11 @@ DEFS = -DSTM32F103xB
 # Includes
 INCLUDES = \
   -ICore/Inc \
+  -IApplication \
+  -IHardware/ADC \
   -IHardware/I2C \
   -IHardware/OLED \
+  -IHardware/PH \
   -IDrivers/CMSIS/Device/ST/STM32F1xx/Include \
   -IDrivers/CMSIS/Include
 
@@ -28,14 +31,17 @@ LDFLAGS = $(MCU) -T$(LDSCRIPT) -Wl,--gc-sections --specs=nano.specs -Wl,-Map=bui
 
 # Sources
 C_SOURCES = \
+  Application/water_quality_app.c \
   Core/Src/main.c \
   Core/Src/stm32f1xx_it.c \
   Core/Src/system_stm32f1xx.c \
   Core/Src/syscalls.c \
   Core/Src/sysmem.c \
+  Hardware/ADC/adc.c \
   Hardware/I2C/i2c_sw.c \
   Hardware/OLED/oled_font.c \
-  Hardware/OLED/oled.c
+  Hardware/OLED/oled.c \
+  Hardware/PH/ph_sensor.c
 
 ASM_SOURCES = \
   Core/Startup/startup_stm32f103c8tx.s

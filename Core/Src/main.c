@@ -20,8 +20,7 @@
 #include "main.h"
 
 /* USER CODE BEGIN Includes */
-#include "i2c_sw.h"
-#include "oled.h"
+#include "water_quality_app.h"
 /* USER CODE END Includes */
 
 /* USER CODE BEGIN PFP */
@@ -60,31 +59,18 @@ void RCC_HSE_72M_Init(void)
     RCC->CFGR |= RCC_CFGR_SW_PLL;
     while ((RCC->CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_PLL);
 }
+
 /* USER CODE END 0 */
 
 int main(void)
 {
     RCC_HSE_72M_Init();   // 初始化系统 72MHz 主频
 
-    // 配置 PC13 板载指示灯 (用于运行状态心跳指示)
-    RCC->APB2ENR |= RCC_APB2ENR_IOPCEN;
-    GPIOC->CRH &= ~(0x0FUL << 20); // 清零 PC13 配置位
-    GPIOC->CRH |=  (0x03UL << 20); // 配置 PC13 为通用推挽输出 50MHz
-
-    I2C_SW_Init();        // 初始化软件 I2C (PB6: SCL, PB7: SDA)
-    OLED_Init();          // 初始化 OLED 屏幕 (自动探测 0x78/0x7A 地址并清屏)
-
-    // OLED 屏幕测试界面显示
-    OLED_ShowString(1, 1, "Water Quality");
-    OLED_ShowString(2, 1, "Detect System");
-    OLED_ShowString(3, 1, "pH : 7.20");
-    OLED_ShowString(4, 1, "TDS: 150 ppm");
+    WaterQuality_AppInit();
 
     while (1)
     {
-        // PC13 闪烁心跳：证明 CPU 与主循环正常运转无卡死
-        GPIOC->ODR ^= GPIO_ODR_ODR13;
-        Delay_us(500000); // 500ms 翻转一次
+        WaterQuality_AppRun();
     }
 }
 
