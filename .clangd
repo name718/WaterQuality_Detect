@@ -10,6 +10,7 @@ CompileFlags:
     - "-IHardware/I2C"
     - "-IHardware/OLED"
     - "-IHardware/PH"
+    - "-IHardware/TDS"
     - "-IDrivers/CMSIS/Device/ST/STM32F1xx/Include"
     - "-IDrivers/CMSIS/Include"
     - "-I/Applications/ArmGNUToolchain/15.2.rel1/arm-none-eabi/arm-none-eabi/include"
