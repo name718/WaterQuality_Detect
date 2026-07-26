@@ -24,9 +24,14 @@ WaterQuality_Detect/
 │   └── CMSIS/                   # ARM Cortex-M3 & ST 官方 CMSIS 寄存器头文件
 │       ├── Device/ST/STM32F1xx/ # STM32F1 系列外设寄存器结构体定义 (stm32f103xb.h)
 │       └── Include/             # 内核接口头文件 (core_cm3.h, cmsis_gcc.h 等)
-├── Hardware/                    # 外设与板级扩展驱动
-│   └── I2C/                     # 软件模拟 I2C 驱动模块 (PB6:SCL, PB7:SDA)
-│       └── README.md            # I2C 驱动设计规范与实现步骤
+├── Hardware/                    # MCU 外设与板级驱动
+│   ├── ADC/                     # PA0/PA1 ADC1 寄存器级驱动
+│   ├── I2C/                     # 软件模拟 I2C 驱动 (PB6/PB7)
+│   └── OLED/                    # SSD1306 OLED 显示驱动
+├── Sensors/                     # 传感器采样、滤波和标定逻辑
+│   ├── PH/                      # pH 传感器模块 (PA0)
+│   └── TDS/                     # TDS 传感器模块 (PA1)
+├── Application/                 # 水质检测应用流程与页面显示
 ├── doc/                         # 项目文档目录
 │   └── project_structure.md     # 本文档：项目结构与文件说明
 ├── build/                       # 编译输出目录 (运行 make 后自动生成)

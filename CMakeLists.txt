@@ -40,8 +40,8 @@ include_directories(
     Hardware/ADC
     Hardware/I2C
     Hardware/OLED
-    Hardware/PH
-    Hardware/TDS
+    Sensors/PH
+    Sensors/TDS
     Drivers/CMSIS/Device/ST/STM32F1xx/Include
     Drivers/CMSIS/Include
 )
@@ -58,8 +58,8 @@ set(SOURCES
     Hardware/I2C/i2c_sw.c
     Hardware/OLED/oled_font.c
     Hardware/OLED/oled.c
-    Hardware/PH/ph_sensor.c
-    Hardware/TDS/tds_sensor.c
+    Sensors/PH/ph_sensor.c
+    Sensors/TDS/tds_sensor.c
     Core/Startup/startup_stm32f103c8tx.s
 )
 

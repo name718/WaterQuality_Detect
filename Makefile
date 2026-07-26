@@ -18,8 +18,8 @@ INCLUDES = \
   -IHardware/ADC \
   -IHardware/I2C \
   -IHardware/OLED \
-  -IHardware/PH \
-  -IHardware/TDS \
+  -ISensors/PH \
+  -ISensors/TDS \
   -IDrivers/CMSIS/Device/ST/STM32F1xx/Include \
   -IDrivers/CMSIS/Include
 
@@ -42,8 +42,8 @@ C_SOURCES = \
   Hardware/I2C/i2c_sw.c \
   Hardware/OLED/oled_font.c \
   Hardware/OLED/oled.c \
-  Hardware/PH/ph_sensor.c \
-  Hardware/TDS/tds_sensor.c
+  Sensors/PH/ph_sensor.c \
+  Sensors/TDS/tds_sensor.c
 
 ASM_SOURCES = \
   Core/Startup/startup_stm32f103c8tx.s

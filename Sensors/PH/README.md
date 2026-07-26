@@ -5,7 +5,7 @@
 ## 文件结构
 
 ```text
-Hardware/PH/
+Sensors/PH/
 ├── README.md       # 模块说明和标定流程
 ├── ph_sensor.h     # 配置、状态和测量结果接口
 └── ph_sensor.c     # 采样滤波、状态判断及两点标定

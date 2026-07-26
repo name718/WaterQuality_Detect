@@ -5,7 +5,7 @@
 ## 文件结构
 
 ```text
-Hardware/TDS/
+Sensors/TDS/
 ├── README.md        # 模块说明
 ├── tds_sensor.h     # 状态和测量结果接口
 └── tds_sensor.c     # PA1 采样、滤波与电压换算
